@@ -408,13 +408,11 @@ function PlotFFT() {
   }
   canvasCtx.stroke();
   //Draw vertical line
-  if (document.getElementById("autoSensibility").checked === false) {
-    if (max_intensity > sensibility) {
-      sensibility_temp = max_intensity;
-      ColormapMarks();
-    } else {
-      sensibility_temp = sensibility;
-    }
+  var sensibility_mode = document.getElementById("sensibilityMode").value;
+  if (sensibility_mode == "manual") {
+    sensibility_temp = Number(sensibility);
+  } else if (sensibility_mode == "raise") {
+    sensibility_temp = Math.max(Number(sensibility), max_intensity);
   } else {
     sensibility_temp = max_intensity;
   }
@@ -425,7 +423,9 @@ function PlotFFT() {
   //document.getElementById("output_sensibility").innerHTML =
   // Math.floor(max_intensity);
 
-  document.getElementById("sensibility").value = Math.floor(sensibility_temp);
+  if (sensibility_mode != "manual") {
+    document.getElementById("sensibility").value = Math.floor(sensibility_temp);
+  }
   //document.getElementById("sensibility").value = Math.floor(max_intensity);
 
   canvasCtx.moveTo(-sensibility_temp * scale_h + (0.9 * canvas.width) / 10, Y0);
